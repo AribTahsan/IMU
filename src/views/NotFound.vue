@@ -1,0 +1,1 @@
+<template><main class="workspace-not-found"><h1>Page not found</h1><p>That workspace or page is unavailable in the IMU demo.</p><RouterLink to="/dashboard" class="button button-primary">Open Command Center</RouterLink></main></template>

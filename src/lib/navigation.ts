@@ -1,4 +1,4 @@
-import { LayoutDashboard, ShoppingCart, Boxes, PackageCheck, Truck, ChartNoAxesCombined, ChartSpline, Wallet, MapPin, Trash2, Leaf, Sparkles, SlidersHorizontal, ListChecks, UsersRound, HandHeart, Files, Plug, Settings, Bell, CreditCard } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Boxes, PackageCheck, Truck, ChartNoAxesCombined, ChartSpline, Wallet, MapPin, Trash2, Leaf, Sparkles, SlidersHorizontal, ListChecks, UsersRound, HandHeart, Files, Plug, Settings, Bell, CreditCard } from '@lucide/vue';
 export const groups = [
  {label:'WORKSPACE',nodes:[{slug:'',name:'Command Center',bn:'কমান্ড সেন্টার',icon:LayoutDashboard}]},
  {label:'OPERATIONS',nodes:[{slug:'sales',name:'Sales & POS',bn:'বিক্রয় ও পিওএস',icon:ShoppingCart},{slug:'inventory',name:'Inventory',bn:'মজুত',icon:Boxes},{slug:'purchases',name:'Purchases',bn:'ক্রয়',icon:PackageCheck},{slug:'suppliers',name:'Suppliers',bn:'সরবরাহকারী',icon:Truck}]},

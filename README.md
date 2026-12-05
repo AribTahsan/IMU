@@ -26,7 +26,7 @@ npm run test:e2e
 npm run build
 ```
 
-Playwright uses installed Microsoft Edge on Windows when available. Set `IMU_BROWSER_PATH` to point to another Chromium-based executable if needed. The production build writes the static site to `out/`. Serve that directory with a static host that resolves extensionless paths to their exported HTML files. To preview locally, run `npm start`, which uses the `serve` CLI.
+Playwright uses installed Microsoft Edge on Windows when available. Set `IMU_BROWSER_PATH` to point to another Chromium-based executable if needed. Vite writes the static frontend to `dist/`. Run `npm start` to preview the build. Configure static hosting to serve `index.html` for browser routes such as `/dashboard/reports` so direct links and refreshes work.
 
 ## What you can try
 
@@ -39,13 +39,14 @@ Playwright uses installed Microsoft Edge on Windows when available. Set `IMU_BRO
 
 ## Stack and structure
 
-Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn-style components, Radix UI, Lucide, Recharts, Motion, Zustand, React Hook Form, Zod, TanStack Table, date-fns, next-themes and Sonner. Vitest covers calculations and domain transactions. Playwright covers the browser demo.
+The Vue frontend of MVEN uses Vue 3 single-file components, Vite, strict TypeScript, Vue Router, Pinia, CSS, Lucide, Zod, and date-fns. Vitest covers calculations and domain transactions. Playwright covers the browser demo. All application data and operations remain in the browser.
 
 | Path | Responsibility |
 | --- | --- |
-| `src/app` | Static routes, global styling and design tokens |
-| `src/components` | Shell, shared UI, chart primitives and data tables |
-| `src/features` | Product workspaces and public flows |
+| `src/router.ts` | Public pages and dashboard route definitions |
+| `src/app` | Global styles and design tokens |
+| `src/components` | Shell, shared Vue UI, chart primitives and data tables |
+| `src/views` | Product workspaces and public flows |
 | `src/lib` | Demo types, seed, formatting, calculations, services and persistence |
 | `tests` | Calculation, state-transition and browser tests |
 

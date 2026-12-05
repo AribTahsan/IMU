@@ -2,7 +2,7 @@
 
 ## Phase A · Foundation
 
-- [x] Next.js setup, theme tokens, original SVG brand, reusable UI, chart and table primitives
+- [x] Vue 3 and Vite setup, theme tokens, original SVG brand, reusable UI, chart and table primitives
 - [x] Four deterministic, typed business datasets, shared calculations and local persistence
 - [x] Bangladesh-first business examples, BDT formatting and Dhaka demo clock
 - [ ] Complete Bengali translations across every workspace
@@ -42,7 +42,8 @@
 ## Phase F · Verification
 
 - [x] Unit and Playwright suites implemented for the main business workflows and route coverage
-- [x] Type checking, lint, eight unit tests, eight Playwright tests and static production build passed
+- [x] Vue type checking, lint, eight unit tests, ten Playwright tests and static production build passed
+- [x] Verified that previously saved browser records migrate to Vue and remain editable
 - [x] Reviewed desktop landing and Command Center captures and tested tablet and mobile navigation and overflow
 - [ ] Full accessibility and device audit
 - [ ] Complete specification-level edge-case coverage

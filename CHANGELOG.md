@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Migrated the frontend prototype to Vue 3, Vue Router, Pinia, and Vite. Existing demo records and the frontend-only operation model are preserved.
+
 ## 0.1.0 · Frontend prototype
 
 - Added a responsive marketing site, simulated sign-in and onboarding, and a business Command Center.

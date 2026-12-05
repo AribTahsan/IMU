@@ -1,0 +1,16 @@
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import './app/globals.css';
+import './app/feature.css';
+import './app/operations.css';
+import './app/analytics.css';
+import './app/impact.css';
+import './app/ecosystem.css';
+import './app/management.css';
+import './app/public.css';
+import './app/vue.css';
+import App from './App.vue';
+import { router } from './router';
+createApp(App).use(createPinia()).use(router).mount('#app');

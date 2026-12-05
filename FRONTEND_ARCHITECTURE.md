@@ -2,13 +2,13 @@
 
 ## Route and component structure
 
-The App Router statically renders the public pages and dashboard workspace routes. A dashboard layout owns the sidebar, mobile drawer, Command-K search, top navigation and contextual advisor drawer. The workspace components subscribe to active business state through Zustand. Reusable panels, metrics, dialogs, tables and charts share semantic style tokens.
+Vite builds a static Vue 3 application. Vue Router maps public pages and dashboard workspaces and loads screens on demand. The dashboard shell owns the sidebar, mobile drawer, search, top navigation, and contextual advisor drawer. The workspace components read the active business through Pinia. Reusable panels, metrics, dialogs, tables and charts share semantic style tokens.
 
 ## Data and persistence
 
 The seed produces 104 days of sales, operating expenses, discard and resource activity using a deterministic pseudorandom generator and a fixed Dhaka demo date. Green Crust Bakery has 30 products. Three additional business datasets use smaller catalogs. Inventory opens from seeded batch balances. Historical sales and waste are seeded ledgers, and the stock movement view records activity entered during the demo.
 
-The localStorage document is versioned and initializes after hydration. Storage failures fall back to in-memory operation. Seed data and mutations remain in a single business-scoped store. Theme uses next-themes. No passwords or payment credentials are kept.
+The Pinia store reads the versioned localStorage document at startup, including records saved by the previous frontend. Storage failures fall back to in-memory operation. Seed data and mutations remain in a single business-scoped store. The theme preference uses the same browser storage key as the previous frontend. Passwords and payment credentials are excluded from storage.
 
 ## Domain behavior
 
@@ -25,4 +25,4 @@ The localStorage document is versioned and initializes after hydration. Storage 
 
 ## Presentation decisions
 
-A muted green, navy and neutral palette keeps charts and alerts legible. Forecast indigo and warning amber have dedicated semantics. The marketing preview reuses the real chart and intelligence panels. Recharts initializes in the browser to avoid layout and hydration mismatches. The dashboard is structured for keyboard and touch with a drawer-based small-screen navigation mode.
+A muted green, navy and neutral palette keeps charts and alerts legible. Forecast indigo and warning amber have dedicated semantics. The marketing preview reuses the real chart and intelligence panels. Vue renders the charts as responsive SVG. The dashboard supports keyboard and touch interaction and uses a drawer for small-screen navigation.

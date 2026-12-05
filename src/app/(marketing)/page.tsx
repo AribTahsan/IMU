@@ -1,0 +1,50 @@
+import Link from 'next/link';
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, CalendarDays, ChartSpline, ChevronRight, CircleDollarSign, Coffee, Leaf, PackageCheck, ShoppingBasket, Sparkles, Store, Utensils, Wheat } from 'lucide-react';
+import { Brand, Button, Demo } from '@/components/shared';
+import { IntelligenceBrief, PerformancePanel } from '@/features/dashboard';
+import { SimulatorPreview } from '@/features/simulator';
+import { plans } from '@/lib/plans';
+
+const features=[
+ {icon:ChartSpline,name:'Demand forecasting',detail:'Plan your next shift with estimated demand, local signals and prediction ranges.',href:'forecasting',tone:'purple'},
+ {icon:CircleDollarSign,name:'Financial intelligence',detail:'See what you earn, what you spend, and the true cost of discarded stock.',href:'finance',tone:'green'},
+ {icon:PackageCheck,name:'Inventory & waste',detail:'Track the stock you can sell, prioritize use-by dates and record waste as it happens.',href:'inventory',tone:'orange'},
+ {icon:Leaf,name:'Carbon & impact',detail:'Turn recorded electricity, water, transport and food waste into transparent emissions estimates.',href:'sustainability',tone:'green'},
+ {icon:Sparkles,name:'AI Business Advisor',detail:'Ask a business question and get a simulated answer grounded in the sample records.',href:'advisor',tone:'purple'},
+ {icon:BarChart3,name:'Business analytics',detail:'Find the products, hours and order patterns driving your sales.',href:'analytics',tone:'blue'}
+];
+const questions=[
+ ['What is IMU?','IMU brings finance, operations and sustainability into one workspace for small food and retail businesses. You can explore the demo with seeded businesses in Dhaka.'],
+ ['Do I need an account to try it?','The live demo opens directly. Simulated sign-in and onboarding are available if you want to preview those flows.'],
+ ['Where does the demo data come from?','IMU uses fictional sales, inventory, costs and local context. Forecasts, advisor responses and environmental factors are illustrative.'],
+ ['Can IMU connect to my existing system?','The integrations catalog includes file previews and simulated connections. Live connectors are on the product roadmap.'],
+ ['How much does IMU cost?','You can compare planned capabilities for Basic, Professional and Business. Pricing has yet to be announced.']
+];
+export default function Home(){
+ return <div className="public-shell marketing">
+ <header className="public-nav marketing-nav"><Brand/><nav aria-label="Product navigation"><a href="#product">Product</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#sustainability">Sustainability</a><a href="#pricing">Pricing</a></nav><div className="form-actions"><Link className="sign-in-link" href="/login">Sign in</Link><Button asChild><Link href="/dashboard">Launch demo <ArrowUpRight size={15}/></Link></Button></div><details className="menu mobile-public-nav"><summary aria-label="Open product navigation"><ChevronRight size={21}/></summary><div className="menu-pop"><a href="#product">Product</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#sustainability">Sustainability</a><a href="#pricing">Pricing</a><Link href="/login">Sign in</Link></div></details></header>
+ <main><section className="hero"><div className="hero-grid"/><div className="hero-rings"><i/><i/><i/><i/><i/></div><div className="hero-wrap">
+ <div className="hero-copy"><div className="landing-pill"><span/> INTELLIGENCE FOR SMALL BUSINESS</div><h1>Run smarter.<br/>Waste less.<br/><em>Grow more.</em></h1><p>Bring sales, inventory and sustainability together. See what drives profit today and what to prepare for tomorrow.</p><div className="hero-actions"><Button asChild className="hero-primary"><Link href="/dashboard">Explore live demo <ArrowUpRight size={18}/></Link></Button><a href="#how" className="hero-secondary">See how it works <ArrowDown size={15}/></a></div><div className="hero-foot"><span/> Interactive sample business in Dhaka, Bangladesh</div></div>
+ <div className="preview-shell" aria-label="Interactive IMU product demo preview"><div className="preview-chrome"><div className="preview-address"><span className="preview-mark"><Store size={15}/></span><div><strong>Green Crust Bakery</strong><small>Business Command Center</small></div></div><Demo>Demo data</Demo></div><div className="preview-content"><PerformancePanel preview/><IntelligenceBrief preview/></div></div>
+ </div></section>
+ <div className="business-strip"><div><span>DESIGNED FOR</span><b><Wheat size={16}/> Bakeries</b><b><ShoppingBasket size={16}/> Grocers</b><b><Utensils size={16}/> Restaurants</b><b><Coffee size={16}/> Cafés</b><b><Store size={16}/> Food carts</b></div></div>
+ <section className="marketing-section" id="how"><div className="section-intro"><span className="eyebrow">HOW IT WORKS</span><h2>Every unsold unit affects your margin.</h2><p>Making too much ties up cash. Making too little costs sales. IMU brings the numbers you already track together with local conditions that can shift demand.</p></div><div className="grid three-cols flow-grid">{[
+ [PackageCheck,'Bring your records together','Start with sales, stock, purchases, expenses, and waste. Load the sample bakery or explore a different demo business.'],
+ [CalendarDays,'Add local context','Explore how sample weather, school schedules, neighborhood events, Ramadan and Eid may affect demand.'],
+ [Sparkles,'Decide what to do next','Review possible actions, compare scenarios or ask IMU to explain the figures behind a recommendation.']
+ ].map(([Icon,title,detail])=>{const TileIcon=Icon as typeof CalendarDays;return <article className="flow-card" key={String(title)}><span className="tile tone-green"><TileIcon size={19}/></span><h3>{String(title)}</h3><p>{String(detail)}</p></article>;})}</div></section>
+ <section className="marketing-section product-section" id="product"><div className="section-intro"><span className="eyebrow">PRODUCT</span><h2>Make decisions with one set of numbers.</h2><p>Sales change stock, inventory losses affect profit, and recorded waste contributes to your environmental estimates.</p></div><div className="grid three-cols">{features.map(f=><Link className="product-link-card" key={f.name} href={'/dashboard/'+f.href}><span className={'tile tone-'+f.tone}><f.icon size={20}/></span><ArrowUpRight size={16} className="product-link-arrow"/><h3>{f.name}</h3><p>{f.detail}</p></Link>)}</div></section>
+ <section className="marketing-section comparison-section" id="sustainability"><div className="section-intro"><span className="eyebrow">SUSTAINABILITY & PROFITABILITY</span><h2>Protect your margin by preventing waste.</h2><p>Try a smaller production run. See how it changes expected sales, unsold units and estimated discarded weight before you commit.</p><Button asChild><Link href="/dashboard/simulator">Open the What-If Simulator <ArrowUpRight size={16}/></Link></Button></div><SimulatorPreview/></section>
+ <section className="marketing-section" id="solutions"><div className="section-intro"><span className="eyebrow">SOLUTIONS</span><h2>Built around how small businesses trade.</h2></div><div className="grid two-cols">{[
+ ['Bakeries','Plan production by shift and route your earliest-expiring batches to the counter.'],
+ ['Grocers','Track fresh stock, keep purchase orders visible and review seasonal demand.'],
+ ['Restaurants and cafés','See which menu items protect margin and spot changing lunch or evening patterns.'],
+ ['Food carts and vendors','Compare preparation quantities with expected demand and reduced closing waste.']
+ ].map(([title,detail])=><article className="flow-card" key={title}><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
+ <section className="marketing-section roadmap-section"><div className="section-intro"><span className="eyebrow">PRODUCT ROADMAP</span><h2>Explore the demo and see what’s next.</h2></div><div className="grid three-cols">{[['Try now','Business analytics, simulated forecasting and advisory, POS, inventory, and scenario planning.'],['Integration roadmap','Live POS and accounting connections, production identity and more configurable reporting.'],['Ecosystem preview','Regional demand benchmarks and surplus exchange for eligible food.']].map(([title,detail])=><article className="flow-card" key={title}><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
+ <section className="marketing-section" id="pricing"><div className="section-intro"><span className="eyebrow">PRICING</span><h2>Choose how you want to work.</h2><p>Compare planned features. Pricing is to be announced.</p></div><div className="grid three-cols pricing-grid">{plans.map(p=><article key={p.name} className="flow-card"><h3>{p.name}</h3><p>{p.summary}</p><ul className="feature-list">{p.features.map(f=><li key={f}>{f}</li>)}</ul><Button variant={p.name==='Professional'?'primary':'outline'} asChild><Link href="/dashboard/billing">Preview {p.name} <ArrowUpRight size={14}/></Link></Button></article>)}</div></section>
+ <section className="marketing-section faq-section"><div className="section-intro"><span className="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div><div>{questions.map(([title,answer])=><details key={title}><summary>{title}<ChevronRight size={16}/></summary><p>{answer}</p></details>)}</div></section>
+ <section className="marketing-section closing-cta"><div className="section-intro"><h2>See your business from sales to stock.</h2><p>Open the demo to explore Green Crust Bakery’s performance and try a decision.</p></div><Button asChild className="hero-primary"><Link href="/dashboard">Launch live demo <ArrowRight size={17}/></Link></Button></section>
+ </main>
+ <footer className="marketing-footer"><div><Brand/><p>Smart Business. Less Waste. Lower Emissions.</p></div><div><a href="#product">Product</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a><Link href="/login">Sign in</Link></div><small>IMU · Bangladesh-first business intelligence</small></footer></div>;
+}

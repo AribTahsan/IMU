@@ -1,0 +1,1 @@
+.feature-list{margin:13px 0;padding:0;list-style:none;display:grid;gap:7px;font-size:13px}.feature-list li{display:flex;gap:8px;align-items:baseline}.feature-list li::before{content:'✓';color:var(--accent);font-weight:700}
